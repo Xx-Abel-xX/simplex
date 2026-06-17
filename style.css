@@ -493,6 +493,12 @@ button {
         transform var(--duration-fast) ease;
 }
 
+.solution-topbar button {
+    width: max-content;
+    min-width: 102px;
+    justify-self: start;
+}
+
 .solution-topbar button:hover,
 .flow-nav button:hover:not(:disabled) {
     background: #e9e9ee;
@@ -690,10 +696,10 @@ button {
 }
 
 .work-head {
-    min-height: 76px;
+    min-height: 38px;
     display: grid;
     align-content: end;
-    gap: 4px;
+    gap: 2px;
 }
 
 #flow-kicker,
@@ -704,13 +710,13 @@ button {
 
 #flow-kicker {
     color: var(--muted);
-    font-size: 0.86rem;
+    font-size: 0.68rem;
     font-weight: 800;
 }
 
 #flow-title {
-    font-size: clamp(1.65rem, 4vw, 3.2rem);
-    line-height: 1;
+    font-size: clamp(0.98rem, 1.35vw, 1.18rem);
+    line-height: 1.12;
     font-weight: 800;
     letter-spacing: 0;
     animation: titleStepIn 560ms var(--ease-out) both;
