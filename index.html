@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodo Simplex</title>
+    <meta name="description" content="Wireframe interactivo para resolver el metodo simplex con entradas automaticas y solucion animada.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main id="view-input" class="view active">
+        <section class="input-shell" aria-label="Entrada del problema simplex">
+            <h1 class="main-title">Metodo Simplex</h1>
+
+            <form id="simplex-form" class="simplex-form" novalidate>
+                <div class="objective-line">
+                    <select id="objective-type" aria-label="Tipo de optimizacion">
+                        <option value="max">Maximizar</option>
+                        <option value="min">Minimizar</option>
+                    </select>
+
+                    <div class="math-strip objective-strip" aria-label="Funcion objetivo">
+                        <span class="math-prefix">Z =</span>
+                        <div id="objective-terms" class="terms-row"></div>
+                    </div>
+                </div>
+
+                <section class="constraints-zone" aria-label="Restricciones">
+                    <div id="constraints-list" class="constraints-list" aria-live="polite"></div>
+                    <div id="non-negativity" class="non-negativity"></div>
+                </section>
+
+                <div class="form-actions">
+                    <button id="btn-solve" type="submit" disabled>Calcular</button>
+                    <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <main id="view-solution" class="view">
+        <header class="solution-topbar">
+            <button id="btn-edit" type="button">Editar</button>
+            <span>Metodo Simplex</span>
+            <button id="btn-new-problem" type="button">Nuevo</button>
+        </header>
+
+        <section class="solver-shell" aria-label="Solucion simplex">
+            <div class="solver-main">
+                <section id="standardization-panel" class="standardization-panel"></section>
+
+                <section class="work-panel">
+                    <div class="work-head">
+                        <p id="flow-kicker"></p>
+                        <h2 id="flow-title"></h2>
+                    </div>
+                    <div id="table-wrap" class="table-wrap"></div>
+                    <div id="calculation-pane" class="calculation-pane"></div>
+                </section>
+            </div>
+
+            <aside id="chart-aside" class="chart-aside" aria-label="Grafica">
+                <svg id="feasible-region-svg" viewBox="0 0 500 500" role="img" aria-label="Region factible">
+                    <g id="grid-group"></g>
+                    <polygon id="feasible-polygon" points=""></polygon>
+                    <g id="lines-group"></g>
+                    <polyline id="simplex-path" points=""></polyline>
+                    <g id="vertices-group"></g>
+                    <circle id="active-vertex" cx="-100" cy="-100" r="8"></circle>
+                    <line id="axis-x" x1="0" y1="0" x2="0" y2="0" class="axis"></line>
+                    <line id="axis-y" x1="0" y1="0" x2="0" y2="0" class="axis"></line>
+                </svg>
+                <p id="chart-note"></p>
+            </aside>
+        </section>
+
+        <nav class="flow-nav" aria-label="Avanzar solucion">
+            <button id="btn-prev" type="button" disabled>Anterior</button>
+            <span id="flow-position"></span>
+            <button id="btn-next" type="button" disabled>Siguiente</button>
+        </nav>
+    </main>
+
+    <script src="js/simplex.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
